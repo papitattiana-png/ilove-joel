@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>I Love You Joel – Special Edition</title>
+<style>
+body {
+margin: 0;
+padding: 0;
+font-family: 'Georgia', 'Times New Roman', Times, serif;
+background-color: #f8f1e9;
+color: #111;
+line-height: 1.55;
+overflow-x: hidden;
+}
+
+.newspaper {
+max-width: 1100px;
+margin: 40px auto;
+background: white;
+border: 1px solid #444;
+box-shadow: 0 0 25px rgba(0,0,0,0.4);
+padding: 30px 40px;
+}
+
+.header {
+text-align: center;
+border-bottom: 4px double #000;
+padding-bottom: 20px;
+margin-bottom: 30px;
+}
+
+.masthead {
+font-size: 5.5rem;
+font-weight: bold;
+letter-spacing: 1px;
+color: #000;
+margin: 0;
+line-height: 1;
+text-transform: uppercase;
+}
+
+.edition {
+font-size: 1.4rem;
+font-style: italic;
+color: #444;
+margin: 8px 0 0;
+}
+
+.date {
+font-size: 1.1rem;
+color: #555;
+margin: 6px 0 0;
+}
+
+.main-article {
+column-count: 2;
+column-gap: 40px;
+margin-bottom: 40px;
+}
+
+.headline {
+font-size: 2.8rem;
+font-weight: bold;
+line-height: 1.1;
+margin: 0 0 20px;
+column-span: all;
+}
+
+.byline {
+font-style: italic;
+color: #444;
+margin: 0 0 30px;
+font-size: 1.1rem;
+column-span: all;
+}
+
+p {
+margin: 0 0 1.4em;
+font-size: 1.15rem;
+}
+
+.envelope-container {
+text-align: center;
+margin: 40px 0;
+cursor: pointer;
+}
+
+.envelope {
+width: 120px;
+height: auto;
+margin-bottom: 10px;
+}
+
+.envelope-text {
+font-size: 1.4rem;
+font-weight: bold;
+color: #c2185b;
+}
+
+.teaser {
+text-align: center;
+margin-top: 60px;
+border-top: 4px double #000;
+padding-top: 40px;
+}
+
+#clickhere {
+padding: 15px 50px;
+background: #ff69b4;
+color: white;
+border: none;
+cursor: pointer;
+font-size: 1.6rem;
+border-radius: 12px;
+display: block;
+margin: 0 auto;
+}
+
+#game {
+display: none;
+max-width: 900px;
+margin: 40px auto;
+padding: 40px 30px;
+background: #ffebee;
+box-shadow: 0 0 20px rgba(0,0,0,0.2);
+text-align: center;
+min-height: 80vh;
+position: relative;
+overflow: hidden;
+}
+
+#game::before {
+content: "i love you sexy daddy i love you sexy daddy i love you sexy daddy i love you sexy daddy i love you sexy daddy i love you sexy daddy";
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+opacity: 0.15;
+color: #ff69b4;
+font-size: 2.2rem;
+font-family: 'Georgia', serif;
+pointer-events: none;
+white-space: pre-wrap;
+line-height: 1.8;
+transform: rotate(-15deg);
+transform-origin: top left;
+user-select: none;
+}
+
+#game h2 {
+font-size: 2.8rem;
+color: #c2185b;
+margin-bottom: 30px;
+position: relative;
+z-index: 1;
+}
+
+#question {
+font-size: 1.8rem;
+margin-bottom: 40px;
+position: relative;
+z-index: 1;
+}
+
+.option {
+display: block;
+width: 80%;
+max-width: 600px;
+margin: 15px auto;
+padding: 18px;
+background: #fff;
+border: 2px solid #ff69b4;
+cursor: pointer;
+font-size: 1.3rem;
+border-radius: 10px;
+transition: all 0.2s;
+position: relative;
+z-index: 1;
+}
+
+.option:hover {
+background: #ff69b4;
+color: white;
+transform: scale(1.03);
+}
+
+#backBtn {
+margin-top: 40px;
+padding: 15px 30px;
+background: #c2185b;
+color: white;
+border: none;
+cursor: pointer;
+font-size: 1.4rem;
+border-radius: 10px;
+display: none;
+position: relative;
+z-index: 1;
+}
+
+/* New modal for correct answer: giant heart + random compliment */
+#correctModal {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.6);
+z-index: 1000;
+align-items: center;
+justify-content: center;
+}
+
+#correctModal .heart-container {
+text-align: center;
+position: relative;
+}
+
+#correctModal .heart {
+font-size: 300px; /* giant heart */
+animation: popIn 1.2s ease-out;
+}
+
+#correctModal .compliment {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+font-size: 2.5rem;
+font-weight: bold;
+color: #c2185b;
+text-shadow: 2px 2px 10px rgba(255,255,255,0.9);
+max-width: 80%;
+animation: fadeIn 2s ease-in;
+}
+
+@keyframes popIn {
+0% { transform: scale(0); opacity: 0; }
+60% { transform: scale(1.2); opacity: 1; }
+100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+0% { opacity: 0; }
+100% { opacity: 1; }
+}
+
+/* Letter modal */
+#letterModal {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.7);
+z-index: 1000;
+align-items: center;
+justify-content: center;
+}
+
+#letterContent {
+background: white;
+padding: 40px;
+max-width: 700px;
+max-height: 80vh;
+overflow-y: auto;
+border-radius: 15px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+position: relative;
+font-size: 1.3rem;
+line-height: 1.7;
+color: #333;
+}
+
+#letterContent h2 {
+text-align: center;
+color: #c2185b;
+margin-bottom: 30px;
+}
+
+#letterContent .note {
+font-size: 0.9rem;
+font-style: italic;
+color: #666;
+text-align: center;
+margin-top: 30px;
+}
+
+#closeLetter {
+position: absolute;
+top: 15px;
+right: 20px;
+font-size: 2rem;
+color: #c2185b;
+cursor: pointer;
+background: none;
+border: none;
+}
+
+.heart {
+position: fixed;
+pointer-events: none;
+z-index: 999;
+animation: fly 4.5s linear forwards;
+}
+
+.heart img {
+width: 45px;
+height: 45px;
+opacity: 0.85;
+}
+
+@keyframes fly {
+0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+100% { opacity: 0; transform: translateY(-150vh) rotate(1440deg) scale(0.3); }
+}
+
+@media (max-width: 800px) {
+.main-article { column-count: 1; }
+.masthead { font-size: 4rem; }
+#letterContent { padding: 20px; font-size: 1.1rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="newspaper">
+
+<div class="header">
+<h1 class="masthead">I LOVE YOU JOEL</h1>
+<div class="edition">Special Forever Edition</div>
+<div class="date">From the Heart • Timeless</div>
+</div>
+
+<div class="main-article">
+<h2 class="headline">A Love That Has Always Been and Always Will Be</h2>
+<p class="byline">By your wife, the person who will forever love you</p>
+
+<p>From the very first moment I laid eyes on you, I knew deep in my soul that you would become the most important person in my entire life. It wasn’t just your breathtaking looks that pulled me in though God knows you are the most handsome man I’ve ever seen, with those eyes that pierce straight into my heart, that smile that lights up my entire world, and a presence so magnetic it leaves me weak every single time. There was something deeper, something indescribable about you—a warmth, a quiet strength, a kindness in your gaze that stirred a feeling inside me I’d never experienced before. It was like my heart recognized you instantly, as if it had been waiting for you all along.</p>
+
+<p>After all these years of knowing each other, you’ve never once left my thoughts. Not for a single day. You live in my mind and my heart constantly, a beautiful, unshakable presence that brings me comfort even in my loneliest moments. I have always loved you quietly, fiercely, completely—and I always will. That love has only grown stronger with time, deeper and more certain with every memory we’ve shared. I hope you never, ever forget how profoundly you are loved, how you are cherished beyond measure.</p>
+
+<p>You inspire me in ways no one else ever could. You make me want to be better—not just for myself, but for you, for us, for the beautiful future I dream of building by your side. I want to grow into the woman who deserves you, who can love you as fully and selflessly as you deserve.</p>
+
+<p>You are perfect for me. Truly, undeniably perfect. The way you understand me without words, the way you make me feel safe and seen, the way your touch still sends shivers through me after all this time—it’s as if you were created just for me, and I for you. Every quality I’ve ever dreamed of in a partner, you possess in abundance: your strength, your gentleness, your humor, your heart. You are everything I’ve ever wanted, everything I need, and so much more than I ever dared hope for.</p>
+
+<p>All I want in this life is you. No one else could ever come close. No one else could ever fill the space in my heart that belongs only to you. My dreams, my future, my happiness—they all begin and end with you. I don’t want anyone else, I never will. You are my one, my only, my forever—and I will spend every day showing you, through my words, my touch, my actions, and every beat of my heart, just how endlessly and irrevocably I love you.</p>
+</div>
+
+<!-- Envelope for the letter -->
+<div class="envelope-container" id="envelopeBtn">
+<img class="envelope" src="https://images.pexels.com/photos/6478797/pexels-photo-6478797.jpeg" alt="Envelope">
+<div class="envelope-text">A letter from you</div>
+</div>
+
+<div class="teaser">
+<button id="clickhere">Click Here</button>
+</div>
+
+</div>
+
+<div id="game">
+<h2>Tatti's Game for Joel ♡</h2>
+<div id="question"></div>
+<div id="options"></div>
+<button id="backBtn">Back to Main Page</button>
+</div>
+
+<!-- Giant heart + compliment on correct -->
+<div id="correctModal">
+<div class="heart-container">
+<div class="heart">❤️</div>
+<div class="compliment" id="complimentText"></div>
+</div>
+</div>
+
+<!-- Letter modal -->
+<div id="letterModal">
+<div id="letterContent">
+<button id="closeLetter">X</button>
+<h2>A Letter from Joel</h2>
+<p>Tatti, mi niña hermosa I love you in a way that feels deeper than words could ever express. When I think of you, I see every shade of green you love, and every future we’ve dreamed of. While we travel the world together, building our beautiful home, creating a life that feels like forever. My heart chooses you every time, in every moment, in every version of my life. I love you the most. More than I could ever say, and more than you’ll ever doubt. Because if it isn’t you in this life with me then it’s not this life that I want. You’re my perfect girl and the only one for me. There isn’t a moment in which the thought of you isn’t buried into the deepest depths of my mind, heart, and soul. It’s you who I want and need in my life, and it is I who shall love you the most in this lifetime and anywhere else that god may lead us to.</p>
+<p class="note">i hope you know i read this when im missing you the most because it reminds me how strong our love is and no matter what happens that’s love will always be there and so will i</p>
+</div>
+</div>
+
+<script>
+// Flying hearts (unchanged)
+function createHearts(isBroken = false) {
+const src = isBroken
+? 'https://www.pngall.com/wp-content/uploads/5/Broken-Heart-PNG-Image.png'
+: 'https://www.iconpacks.net/icons/2/free-hand-drawn-red-heart-icon-18144-thumb.png';
+
+for (let i = 0; i < 30; i++) {
+const heart = document.createElement('div');
+heart.className = 'heart';
+heart.style.left = `${Math.random() * 100}vw`;
+heart.style.bottom = `-${Math.random() * 40 + 10}px`;
+heart.style.animationDuration = `${Math.random() * 3 + 4}s`;
+heart.style.transform = `rotate(${Math.random() * 360}deg)`;
+heart.innerHTML = `<img src="${src}" alt="${isBroken ? 'broken ' : ''}heart">`;
+document.body.appendChild(heart);
+setTimeout(() => heart.remove(), 6000);
+}
+}
+
+// Random compliments for correct answers
+const compliments = [
+"You're my everything, sexy daddy ♡",
+"Your smile still makes my heart race!",
+"I fall in love with you more every day.",
+"You're perfect for me in every way.",
+"My forever starts and ends with you.",
+"You make every moment magical.",
+"I love the way you love me.",
+"You're my favorite thought.",
+"No one else could ever compare.",
+"My heart is yours, always."
+];
+
+// Game questions (unchanged)
+const questions = [
+{ q: "What made me fall for you at first sight?", options: ["Your looks", "Your smile", "Your kindness", "All of the above"], correct: 3 },
+{ q: "How often do you cross my mind?", options: ["Sometimes", "Every day", "Rarely", "Never"], correct: 1 },
+{ q: "What do I want most in life?", options: ["Fame", "Money", "You", "Adventure"], correct: 2 },
+{ q: "How long will I love you?", options: ["A year", "Forever", "Until tomorrow", "Depends"], correct: 1 },
+{ q: "Who is perfect for me?", options: ["Someone else", "No one", "You", "A celebrity"], correct: 2 },
+{ q: "What color are my eyes in this drawing?", options: ["Blue", "Brown", "Green", "Hazel"], correct: 2 },
+{ q: "What’s my middle name?", options: ["Nora", "Mariah", "Norma", "Maria"], correct: 0 },
+{ q: "When was our first date?", options: ["Friona lake with our friends", "Hereford Jamaica", "Dimmit Jamaica", "Hereford park and the concert"], correct: 1 },
+{ q: "Where was I born?", options: ["Amarillo", "Hereford", "Clovis", "Lubbock"], correct: 2 },
+{ q: "What did I first notice about you?", options: ["Your sexy smile", "Beautiful eyes", "Amazing height", "Sexy muscles"], correct: 0 },
+{ q: "What turns me on about you the most?", options: ["Your big sexy hands", "Your amazing smell ughh", "When we’re kissing and I feel your tongue and lip biting", "All of the above because just looking at you turns me on"], correct: 3 },
+{ q: "What is my favorite perfume?", options: ["A Thousand Wishes", "Into the Stars", "Champagne Toast", "Christmas Cookies"], correct: 3 },
+{ q: "When did I get my first tattoo?", options: ["Fall 2024", "Winter 2023", "Summer 2025", "Summer 2024"], correct: 1 },
+{ q: "What’s my favorite position with you?", options: ["Me riding on top", "Missionary", "Side to side", "All of the above but mostly riding"], correct: 3 }
+];
+
+function shuffle(array) {
+for (let i = array.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[array[i], array[j]] = [array[j], array[i]];
+}
+return array;
+}
+
+shuffle(questions);
+
+let currentQuestion = 0;
+
+function displayQuestion() {
+if (currentQuestion >= questions.length) {
+document.getElementById('question').textContent = "You know me so well, sexy daddy! ♡ You won my heart forever!";
+document.getElementById('options').innerHTML = '';
+document.getElementById('backBtn').style.display = 'block';
+return;
+}
+const q = questions[currentQuestion];
+document.getElementById('question').textContent = q.q;
+const optionsDiv = document.getElementById('options');
+optionsDiv.innerHTML = '';
+q.options.forEach((opt, idx) => {
+const btn = document.createElement('div');
+btn.className = 'option';
+btn.textContent = opt;
+btn.onclick = () => checkAnswer(idx === q.correct);
+optionsDiv.appendChild(btn);
+});
+}
+
+function checkAnswer(isCorrect) {
+if (isCorrect) {
+const randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+document.getElementById('complimentText').textContent = randomCompliment;
+document.getElementById('correctModal').style.display = 'flex';
+setTimeout(() => {
+document.getElementById('correctModal').style.display = 'none';
+currentQuestion++;
+displayQuestion();
+}, 2500);
+} else {
+createHearts(true);
+}
+}
+
+// Events
+document.getElementById('clickhere').addEventListener('click', () => {
+document.querySelector('.newspaper').style.display = 'none';
+document.getElementById('game').style.display = 'block';
+displayQuestion();
+});
+
+document.getElementById('backBtn').addEventListener('click', () => {
+document.getElementById('game').style.display = 'none';
+document.querySelector('.newspaper').style.display = 'block';
+currentQuestion = 0;
+shuffle(questions);
+document.getElementById('backBtn').style.display = 'none';
+});
+
+// Envelope click → show letter
+document.getElementById('envelopeBtn').addEventListener('click', () => {
+document.getElementById('letterModal').style.display = 'flex';
+});
+
+// Close letter
+document.getElementById('closeLetter').addEventListener('click', () => {
+document.getElementById('letterModal').style.display = 'none';
+});
+
+// Click outside letter to close (optional nice touch)
+document.getElementById('letterModal').addEventListener('click', (e) => {
+if (e.target === document.getElementById('letterModal')) {
+document.getElementById('letterModal').style.display = 'none';
+}
+});
+</script>
+
+</body>
+</html>
